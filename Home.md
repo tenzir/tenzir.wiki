@@ -8,6 +8,7 @@ Documentation
 - Reference
   - Command Line Options
   - Configuration File
+  - Schema Language
   - Query Language
 
 Related Projects
