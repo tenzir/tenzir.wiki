@@ -1,15 +1,13 @@
-The **Visibility Across Space and Time** (VAST) project provides a platform for network forensics and incident response.
+**Visibility Across Space and Time** (VAST) is a platform for network forensics and incident response.
 
 Documentation
 -------------
 
-- User Manual
 - Architecture
 - Reference
-  - Command Line Options
-  - Configuration File
+  - [[Command Line Options]]
   - Schema Language
-  - Query Language
+  - [[Query Language]]
 
 Related Projects
 ----------------
