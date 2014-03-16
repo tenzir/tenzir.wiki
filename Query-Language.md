@@ -2,7 +2,7 @@ VAST's query language currently supports only boolean expressions consisting of 
 
 ## Predicates
 
-A *predicate* has the form `LHS op RHS`. The left-hand side (`LHS`) must be an *extractor* and the right-hand side (`RHS`) a *constant*. A *relational operator* ties LHS and RHS together into a predicate. Both LHS and RHS have a type, and the relational operator defines the rules of which types work with each other.
+A *predicate* has the form `LHS op RHS`. Both left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines the rules of which types work with each other. The LHS must be an *extractor* and the RHS a *constant*. 
 
 (VAST currently only allows extractors on the LHS and constant on the RHS, but this technical limitation will likely vanish in the future.)
 
