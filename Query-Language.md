@@ -32,3 +32,9 @@ An extractor retrieves a certain aspect of an event:
 ### Constants
 
 A constant is a fixed value.
+
+# Examples
+
+- `&name == "bro::conn"`
+- `&time > now - 2d && :string == "http" && (:addr in 192.168.0.0/24 || :addr == 127.0.0.1)`
+- `@0 < 2014-04-04 && @4 ni "evil"`
