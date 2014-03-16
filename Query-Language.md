@@ -1,14 +1,14 @@
-VAST's query language currently supports only boolean expressions consisting of *conjunctions* (`&&`), *disjunctions* (`||`), and *negations* (`!`). The operands of these operations are either predicates or further expressions.
+VAST's query language currently supports only boolean expressions consisting of **conjunctions** (`&&`), **disjunctions** (`||`), and **negations** (`!`). The operands of these operations are either predicates or further expressions.
 
 ## Predicates
 
-A *predicate* has the form `LHS op RHS`. Both left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines the rules of which types work with each other. The LHS must be an *extractor* and the RHS a *constant*. 
+A **predicate** has the form `LHS op RHS`. Both left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines the rules of which types work with each other.
 
-(VAST currently only allows extractors on the LHS and constant on the RHS, but this technical limitation will likely vanish in the future.)
+The LHS must be an **extractor** and the RHS a **constant**. (This technical limitation will likely vanish in the future.)
 
 ### Extractors
 
-An extractor retrieves a certain aspect of an event:
+An **extractor** retrieves a certain aspect of an event:
 
 1. `&time` extracts the event timestamp and requires an RHS of type `time_point`.
 1. `&name` extracts the event name and requires an RHS of type `string`.
@@ -31,7 +31,7 @@ An extractor retrieves a certain aspect of an event:
 
 ### Constants
 
-A constant is a fixed value.
+A **constant** is a fixed value.
 
 # Examples
 
