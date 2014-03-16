@@ -6,5 +6,5 @@ Documentation
 - Architecture
 - Reference
   - [[Command Line Options]]
-  - Schema Language
+  - [[Data Model]]
   - [[Query Language]]
