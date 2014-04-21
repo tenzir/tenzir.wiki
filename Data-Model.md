@@ -1,10 +1,12 @@
-The expressiveness of VAST's data model is isomorphic to what the community considers a *semi-structured* data model, for example as offered by [Protocol Buffers](https://developers.google.com/protocol-buffers/).
+VAST's data model consists of **types**, **values**, and **events**. A value has a datum and a type. An event contains a value with a named type plus additional meta data (an identifier and a timestamp). A **schema** stores custom type definitions.
 
-# Values
+The data model offers both strong and weak typing: it is possible to validate events against a schema, as well as to construct values without any type anchoring.
 
-A **value** represents the fundamental abstraction for typed data. A value is either *invalid* or has a type. A valid value is either *empty* or contains a datum.
+For example, let value `v` have the datum `-42`. The type of `v` is `int`. Now consider a new type named `foo` which aliases `int`. We can set the type of `v` to `foo`. Because `foo` is a named type, it can be used as event.
 
 ## Types
+
+A **type** defines the representation of a value. The following types exist:
 
 - `invalid`: an uninitialized or invalid value
 - `nil`: an optional/null value
@@ -19,16 +21,15 @@ A **value** represents the fundamental abstraction for typed data. A value is ei
 - `address`: an IPv4 or IPv6 address
 - `prefix`: an IPv4 or IPv6 subnet
 - `port`: a transport-layer port
-- `record`: a heterogenous structure holding arbitrary values
 - `vector`: a sequence of values
 - `set`: a set of (unique) values
 - `table`: an associate array which maps a key to a value
+- `record`: a heterogenous structure holding arbitrary named values
+
+# Values
+
+A **value** represents the fundamental abstraction for data. A value is either *invalid* or has a type. A valid value is either *empty* or contains a datum.
 
 # Events
 
-An **event** is a 4-tuple of the form *(id, timestamp, name, values)*:
-
-- *id*: a (unique) 64-bit event identifier
-- *timestamp*: a timestamp (nanoseconds granularity)
-- *name*: the name of the event
-- *values*: a list of zero or more arguments
+An **event** is a named value with additional meta data: a 64-bit identifier and a timestamp with nanosecond granularity.
