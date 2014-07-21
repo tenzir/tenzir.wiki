@@ -1,6 +1,6 @@
 VAST's data model consists of **types**, **values**, and **events**. A value has a datum and a type. An event contains a value with a named type plus additional meta data (an identifier and a timestamp). A **schema** stores custom type definitions.
 
-For example, let value `v` have the datum `-42`. The type of `v` is `int`. Now consider a new type named `foo` which aliases `int`. We can set the type of `v` to `foo`. Because `foo` is a named type, it can be used as event.
+For example, let value `v` have the datum `-42`. The type of `v` is `int`. Now consider a new type named `foo` which aliases `int`. Since each value carries its type information, we can set the type of `v` to `foo`. This allows us to use `v` as event because `foo` is a *named* type.
 
 The implementation offers both strong and weak typing: it is possible to validate events against a schema, as well as to construct values without type anchoring.
 
