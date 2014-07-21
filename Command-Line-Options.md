@@ -41,8 +41,6 @@ It is possible to deploy VAST in various options. Typically one would deploy a V
 
     vast -C
 
-This is equivalent to specifying flags `-R -T -S -A -X` and spawns all core actors.
-
 ### Import
 
 To get data into VAST, one spawns an IMPORTER and specifies which source format to use.
