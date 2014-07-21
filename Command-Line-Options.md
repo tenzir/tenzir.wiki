@@ -39,7 +39,7 @@ It is possible to deploy VAST in various options. Typically one would deploy a V
 
 ##### Launch the core:
 
-    vast -a
+    vast -C
 
 This is equivalent to specifying flags `-R -T -S -A -X` and spawns all core actors.
 
@@ -63,7 +63,7 @@ The extract data from VAST, one can either use the export component or the inter
 
 ##### Run the interactive query console:
 
-    vast -C
+    vast -Q
 
 ##### Execute a single query:
 
