@@ -2,18 +2,16 @@ VAST's query language currently supports only boolean expressions consisting of 
 
 ## Predicates
 
-A **predicate** has the form `LHS op RHS`. Both left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines the rules of which types work with each other.
-
-The LHS must be an **extractor** and the RHS a **constant**. (This technical limitation will likely vanish in the future.)
+A **predicate** has the form `LHS op RHS`. Left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines which types work with each other. An operand is either an **extractor** or **data**.
 
 ### Extractors
 
 An **extractor** retrieves a certain aspect of an event:
 
-1. `&time` extracts the event timestamp and requires an RHS of type `time_point`.
-1. `&name` extracts the event name and requires an RHS of type `string`.
-1. `:T` extracts any event argument having type `T` in any event.
-1. `@o` extract a value at offset *o* of all events where the value type at the given position matches the type of RHS. The syntax naturally extends to records, e.g., `@0,4,2` attempts to extract first `@0`, then `@4`, and finally `@2`.
+1. **time**: `&time` extracts the event timestamp and requires an RHS of type `time_point`.
+1. **event**: `&name` extracts the event name and requires an RHS of type `string`.
+1. **type**: `:T` extracts any event argument having type `T` in any event.
+1. **schema**: `x[.y.z]` describes the event type or field names according to the schema.
 
 ### Operators
 
@@ -29,12 +27,12 @@ An **extractor** retrieves a certain aspect of an event:
 1. `~`
 1. `!~`
 
-### Constants
+### Data
 
-A **constant** is a fixed value.
+A **data** operand is a fixed constant parsed according to the data grammar.
 
 # Examples
 
 - `&name == "bro::conn"`
 - `&time > now - 2d && :string == "http" && (:addr in 192.168.0.0/24 || :addr == 127.0.0.1)`
-- `@0 < 2014-04-04 && @4 ni "evil"`
+- `conn.ts < 2014-04-04 && "evil" in user_agent`
