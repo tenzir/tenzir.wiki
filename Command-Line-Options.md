@@ -47,13 +47,13 @@ To get data into VAST, one spawns an IMPORTER and specifies which source format 
 
 ##### Import a single Bro log:
 
-    vast -I -r conn.log
+    vast -I bro -r conn.log
 
 VAST also takes data from standard input by specifying `-r -`. This is the default and can be omitted. Relying on standard input comes in handy when dealing with compressed logs or when preprocessing the data:
 
-    zcat *.log.gz | vast -I
+    zcat *.log.gz | vast -I bro
 
-One specifies the input format with `-i`. Currently VAST supports only Bro logs, so the configuration has `-i bro` implicitly set.
+One specifies the input format with `-I <format>`. VAST currently supports Bro logs (`bro`) and PCAP (`pcap`). For the PCAP format, VAST can either sniff directly off an interface via `-i <iface>` or read packets from a trace file via `-r <trace>`.
 
 ### Export
 
@@ -65,15 +65,15 @@ The extract data from VAST, one can either use the export component or the inter
 
 ##### Execute a single query:
 
-    vast -E -q `:addr in 192.168.0.0/24`
+    vast -E bro -q `&type == "conn" && :addr in 192.168.0.0/24`
 
-This command spawn an EXPORTER with `-E` and sends a query, specified with `-q 'expr'`, to SEARCH. Typically SEARCH runs remotely as part of a core deployment. Alternatively, one could spin up SEARCH, ARCHIVE, and INDEX as well and run the entire query in a single process.
+This command spawn an EXPORTER with `-E <format>` and sends a query, specified with `-q <expr>`, to SEARCH. Typically SEARCH runs remotely as part of a core deployment. Alternatively, one could spin up SEARCH, ARCHIVE, and INDEX as well and run the entire query in a single process.
 
-One can further control the output format with `-o format` with `format` currently being either `bro` or `json`. 
+One can further control the output format with `-o <format>` with `format` currently being `bro`, `json`, or `pcap`. 
 The default output channel is standard output, implicitly specified with `-w -`. For JSON output, one can specify a file as an alternative, and for Bro log output, one should specify a path to a (existing or non-existing) directory where to store the logs in. Because Bro log output consists of a header that describes the schema, it is only possible to print exactly one event type on standard output, although this restriction does not apply when writing to a directory where VAST can store multiple logs.
 
-Furthermore, when specifying the flag `-l N`, VAST terminates after having received at most `N` results. 
+Furthermore, when specifying the flag `-l <N>`, VAST terminates after having received at most `N` results. 
 
 ##### Execute a single query, print results in JSON, and terminate after at most 100 results:
 
-    vast -E -o json -l 100 -q `ts > now - 2h`
+    vast -E json -l 100 -q `ts > now - 2h`
