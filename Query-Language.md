@@ -1,8 +1,8 @@
-VAST's query language currently supports only boolean expressions consisting of **conjunctions** (`&&`), **disjunctions** (`||`), and **negations** (`!`). The operands of these operations are either predicates or further expressions.
+VAST's query language currently supports boolean expressions consisting of **conjunctions** (`&&`), **disjunctions** (`||`), and **negations** (`!`). The operands of these operations are either predicates or further sub-expressions.
 
 ## Predicates
 
-A **predicate** has the form `LHS op RHS`. Left-hand side (`LHS`) and right-hand side (`RHS`) have a type, and the relational operator `op` defines which types work with each other. An operand is either an **extractor** or **data**.
+A **predicate** has the form `LHS op RHS`. Left-hand side (`LHS`) and right-hand side (`RHS`) have a type. The relational operator `op` defines which operand types are compatible with each other. An operand is either an **extractor** or **data**.
 
 ### Extractors
 
