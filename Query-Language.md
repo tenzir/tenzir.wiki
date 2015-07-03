@@ -31,6 +31,24 @@ An **extractor** retrieves a certain aspect of an event:
 
 A **data** operand is a fixed constant parsed according to the data grammar.
 
+### Extractors
+
+#### Type
+
+VAST comes with the following type extractors:
+
+- `:bool`
+- `:count`
+- `:int`
+- `:real`
+- `:duration`
+- `:time`
+- `:string`
+- `:pattern`
+- `:addr`
+- `:subnet`
+- `:port`
+
 # Examples
 
 - `&name == "bro::conn"`
