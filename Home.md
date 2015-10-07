@@ -2,9 +2,11 @@
 
 ## Manual
 
-1. Architecture Overview
-1. Ingesting Data (Import)
-1. Querying Data (Export)
+1. Architecture
+1. Ingest (Import)
+1. Query (Export)
+1. Integrations
+  1. [[Splunk|Splunk Integration]]
 
 ## Reference
 
