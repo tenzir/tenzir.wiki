@@ -15,19 +15,22 @@
     ```python
     #!/usr/bin/env python
     import re,subprocess,sys
-    
+
     # Splunk eats double quotes when parsing input, so the VAST query requires
     # preprocessing: replace double with single quotes and vice versa.
-    
+
     searcharg = sys.argv[1].replace("'",'"')
     full_cmd = ['/usr/local/bin/vast', 'export', 'bro', '-h', searcharg]
-    
+
     p = subprocess.Popen(full_cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                          stderr=sys.stderr)
-    
+
     # Print cmd line to stderr to show in splunk query log.
     print >> sys.stderr,full_cmd
-    
+
+    sep = '_'
+    unset = '_'
+
     while True:
       out = p.stdout.readline()
       if out == '' and p.poll() != None:
@@ -35,10 +38,16 @@
       if out != '':
         if not out.startswith("#"):
           # not header. print fields CSV
-          sys.stdout.write(','.join(re.findall('\"[^\"]*\"|\S+', out)) + '\n')
+          sys.stdout.write(('"'+"\",\"".join(out.strip().replace("\"","\"\"").split(sep))+"\"\n").replace("\""+unset+"\"",""))
+        elif out.startswith("#separator"):
+          # get separator from header
+          sep = out[10:].strip().decode('string escape')
+        elif out.startswith("#unset_field"):
+          # get unset_field from header
+          unset = out[12:].strip().decode('string escape')
         elif out.startswith("#fields"):
           # print fields header CSV
-          sys.stdout.write(','.join(re.findall('\"[^\"]*\"|\S+', out[8:])) + '\n')
+          sys.stdout.write(('"'+"\",\"".join(out[8:].strip().replace("\"","\"\"").split(sep))+"\"\n").replace("\"-\"",""))
         else:
           # other header value. discard.
           pass
