@@ -16,4 +16,4 @@
 
 ## Building
 
-- [[CAF and VAST with C++17]]
+- [[Build CAF and VAST with latest Clang]]
