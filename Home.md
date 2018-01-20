@@ -16,4 +16,4 @@
 
 ## Building
 
-- [[Build CAF and VAST with latest Clang]]
+- [[Build VAST with latest Clang]]
