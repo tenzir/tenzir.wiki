@@ -1,12 +1,7 @@
 # macOS
 
 - Install the latest version of Clang, e.g., via `brew install llvm`.
-- Make sure to build CAF with C++17: 
-  ```
-  CXX=/usr/local/opt/llvm/bin/clang++ LDFLAGS=$(/usr/local/opt/llvm/bin/llvm-config --ldflags) ./configure --
-  language=c++17
-  ```
-- Build VAST with the same compiler:
+- Build VAST with the HomeBrew Clang compiler:
   ```
   CXX=/usr/local/opt/llvm/bin/clang++ LDFLAGS=$(/usr/local/opt/llvm/bin/llvm-config --ldflags) ./configure
   ```
