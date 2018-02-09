@@ -1,6 +1,8 @@
-**Visibility Across Space and Time** (VAST) is a platform for network forensics and incident response.
+## Getting Started
 
-## Manual
+- [[Build Instructions]]
+
+## User Manual
 
 1. Architecture
 1. Ingest (Import)
@@ -13,7 +15,3 @@
 - [[Command Line Options]]
 - [[Data Model]]
 - [[Query Language]]
-
-## Building
-
-- [[Build VAST with latest Clang]]
