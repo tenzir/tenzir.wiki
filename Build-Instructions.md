@@ -10,9 +10,9 @@ Even though macOS ships with Clang, it is not recent enough. Homebrew makes it e
 
 Then, make sure to build VAST with the new compiler:
 
-  export CXX=/usr/local/opt/llvm/bin/clang++
-  export LDFLAGS=$(/usr/local/opt/llvm/bin/llvm-config --ldflags)
-  ./configure
+   export CXX=/usr/local/opt/llvm/bin/clang++
+   export LDFLAGS=$(/usr/local/opt/llvm/bin/llvm-config --ldflags)
+   ./configure
 
 ## GCC
 
