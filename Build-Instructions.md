@@ -34,7 +34,7 @@ Then select `g++` via the `CXX` environment variable for the build setup:
 #!/bin/bash
 
 CLANG_HOME=/opt/src/clang # clang build dir
-VERSION=tags/RELEASE_501/final  # version to use, default was trunk
+VERSION=tags/RELEASE_600/final  # version to use, default was trunk
 
 cd $CLANG_HOME
 svn co http://llvm.org/svn/llvm-project/llvm/$VERSION llvm
